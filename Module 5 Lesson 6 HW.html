@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration</title>
+</head>
+<body>
+    <h1>Event Registration</h1>
+<input id="name" type="text" name="name" placeholder="Type Name" required><br><br>
+<input id="phone" type="text" name="phone" placeholder="Type Phone Number" required><br><br>
+<input id="age" type="number" name="age" placeholder="Type Age" required><br><br>
+<input id="event" type="text" name="event" placeholder="Type Event" required><br><br>
+<button onclick="register()">Register Now</button><br><br>
+<p id="msg"></p>
+<script>
+function register() {
+    var name = document.getElementById("name").value;
+    var phone = document.getElementById("phone").value;
+    var age = document.getElementById("age").value;
+    var event = document.getElementById("event").value;
+
+    if (name === "" || phone === "" || age === "" || event === "") {
+        document.getElementById("msg").style.color = "red";
+        document.getElementById("msg").innerHTML = "Please fill in all fields.";
+        return;
+    }
+
+    if (age < 5 || age > 17) {
+        document.getElementById("msg").style.color = "red";
+        document.getElementById("msg").innerHTML = "You must be between 5 and 17 years old to register.";
+        return;
+    }
+
+    document.getElementById("msg").style.color = "green";
+    document.getElementById("msg").innerHTML = "You have successfully registered for the event!";
+}
+</script>
+</body>
+</html>
